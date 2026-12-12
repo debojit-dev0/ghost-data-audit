@@ -1,0 +1,3 @@
+# Text extraction from the screenshots and PDFs (first run only; the text is then cached in cache/).
+pymupdf>=1.24
+rapidocr-onnxruntime>=1.3
