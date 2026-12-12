@@ -38,17 +38,17 @@ request -> intent -> subject (identity) -> records of the subject -> state at au
 
 | Piece | File |
 | --- | --- |
-| Deletion / not-deletion rules, six languages | `ghostaudit/intent.py` |
-| Current and historical identifiers | `ghostaudit/identity.py` |
-| Evidence readers: SQL, JSON, logs, text, OCR | `ghostaudit/readers/` |
-| Record -> fact (identifiers, state) | `ghostaudit/factory.py` |
-| Rule table and step vocabulary | `ghostaudit/policy.py` |
-| Resource discovery and state at audit time | `ghostaudit/auditor.py` |
-| Findings, remediation, verification | `ghostaudit/steps.py` |
+| Deletion / not-deletion rules, six languages | `code/ghostaudit/intent.py` |
+| Current and historical identifiers | `code/ghostaudit/identity.py` |
+| Evidence readers: SQL, JSON, logs, text, OCR | `code/ghostaudit/readers/` |
+| Record -> fact (identifiers, state) | `code/ghostaudit/factory.py` |
+| Rule table and step vocabulary | `code/ghostaudit/policy.py` |
+| Resource discovery and state at audit time | `code/ghostaudit/auditor.py` |
+| Findings, remediation, verification | `code/ghostaudit/steps.py` |
 
 The decisions are deterministic code. An optional model fallback (`--use-llm`) exists for request texts the
 rules cannot place; it is off by default and never fires on the challenge data. The long write-up, including
-what in the data forced the odd-looking rules, is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+what in the data forced the odd-looking rules, is in [`code/docs/ARCHITECTURE.md`](code/docs/ARCHITECTURE.md).
 
 Some of the rules worth knowing about:
 
@@ -66,15 +66,15 @@ Python 3.11, standard library only.
 2. Run:
 
 ```bash
-python3 main.py                  # writes output.csv for dataset/deletion_requests.csv
-python3 main.py --samples        # run the public samples
-python3 evaluation/main.py       # score the samples against dataset/sample_output.csv
-python3 evaluation/main.py --custom
-python3 -m unittest discover -s tests -v
+python3 code/main.py                  # writes output.csv for dataset/deletion_requests.csv
+python3 code/main.py --samples        # run the public samples
+python3 code/evaluation/main.py       # score the samples against dataset/sample_output.csv
+python3 code/evaluation/main.py --custom
+python3 -m unittest discover -s code/tests -v
 ```
 
 Screenshots and PDFs need two small libraries for text extraction:
-`pip install -r requirements-ocr.txt`. The text is cached in `cache/ocr_text.json` after the first run (the
+`pip install -r code/requirements-ocr.txt`. The text is cached in `code/cache/ocr_text.json` after the first run (the
 cache is git-ignored), so later runs do not repeat the OCR. Without the libraries the agent still runs and
 skips those files with a warning.
 
@@ -93,18 +93,18 @@ The three differing samples contain ids that appear in no participant file, or a
 plausible accounts. Six extra evaluation cases (upper-case emails, an intermediate old email, a Korean
 request, a look-alike customer, an access request that mentions "delete", evidence captured after the audit
 time) all pass. Details and known gaps are in
-[`evaluation/evaluation_report.md`](evaluation/evaluation_report.md).
+[`code/evaluation/evaluation_report.md`](code/evaluation/evaluation_report.md).
 
 ## Repository layout
 
 ```
-
+code/
   main.py              entry point
   ghostaudit/          the audit engine
   evaluation/          scorer, extra cases, reports
   tests/               format and rule checks
   prompts/             prompt for the optional model fallback
-  docs/                architecture and interview notes
+  docs/                architecture notes
 ```
 
 ## License
