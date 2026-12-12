@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+dataset/
+output.csv
+cache/
+evaluation/sample_predictions.csv
+.env
