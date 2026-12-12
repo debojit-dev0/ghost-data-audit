@@ -1,0 +1,4 @@
+# Only needed to re-extract text from screenshots and PDFs (python3 code/main.py --refresh-ocr).
+# A normal run reads code/cache/ocr_text.json and needs nothing beyond the standard library.
+pymupdf>=1.24
+rapidocr-onnxruntime>=1.3
